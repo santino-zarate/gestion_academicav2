@@ -1,0 +1,1 @@
+"""Paquete academico: lógica de negocio sin dependencias de UI."""

@@ -1,0 +1,1 @@
+"""Lógica de búsqueda y filtros (fase 3)."""
