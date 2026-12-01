@@ -5,3 +5,5 @@ __pycache__/
 tests/
 demo_datos.py
 errores.log
+docs/
+*.md
