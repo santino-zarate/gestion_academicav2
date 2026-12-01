@@ -2,6 +2,7 @@
 
 import tkinter as tk
 from tkinter import ttk
+from typing import Optional
 from ui.estilos import FUENTE_DEFAULT
 from ui.tabla import TablaOrdenable
 from ui.dialogos import confirmar, error
@@ -25,12 +26,15 @@ class PanelNotas(ttk.Frame):
     ]
 
     TIPOS_NOTA = ["Parcial", "Recuperatorio", "Trabajo práctico", "Final"]
+    DEBOUNCE_MS = 300
 
     def __init__(self, parent, datos: dict, on_actualizar_estado=None):
         super().__init__(parent, style="Panel.TFrame")
         self.datos = datos
         self.on_actualizar_estado = on_actualizar_estado
+        self._after_id: Optional[str] = None
         self._construir_ui()
+        self._limpiar_filtros()  # Arranca con filtros vacíos
         self._cargar_tabla()
 
     def _construir_ui(self) -> None:
@@ -53,21 +57,21 @@ class PanelNotas(ttk.Frame):
         ttk.Label(fila1, text="Texto:", style="App.TLabel").pack(side="left", padx=(0, 4))
         self.entry_texto = ttk.Entry(fila1, style="App.TEntry", width=18)
         self.entry_texto.pack(side="left", padx=(0, 12))
-        self.entry_texto.bind("<KeyRelease>", self._on_filtro)
+        self.entry_texto.bind("<KeyRelease>", self._on_filtro_debounce)
 
         ttk.Label(fila1, text="Año:", style="App.TLabel").pack(side="left", padx=(0, 4))
         self.combo_anio = ttk.Combobox(fila1, style="App.TCombobox", width=8,
                                         values=["Todos"], state="readonly")
         self.combo_anio.current(0)
         self.combo_anio.pack(side="left", padx=(0, 12))
-        self.combo_anio.bind("<<ComboboxSelected>>", self._on_filtro)
+        self.combo_anio.bind("<<ComboboxSelected>>", self._on_filtro_inmediato)
 
         ttk.Label(fila1, text="Materia:", style="App.TLabel").pack(side="left", padx=(0, 4))
         self.combo_materia = ttk.Combobox(fila1, style="App.TCombobox", width=20,
                                            values=["Todas"], state="readonly")
         self.combo_materia.current(0)
         self.combo_materia.pack(side="left", padx=(0, 12))
-        self.combo_materia.bind("<<ComboboxSelected>>", self._on_filtro)
+        self.combo_materia.bind("<<ComboboxSelected>>", self._on_filtro_inmediato)
 
         # Fila 2: Tipo, Nota min/max, Fecha desde/hasta
         fila2 = ttk.Frame(filtros_frame, style="Panel.TFrame")
@@ -78,25 +82,25 @@ class PanelNotas(ttk.Frame):
                                         values=["Todos"] + self.TIPOS_NOTA, state="readonly")
         self.combo_tipo.current(0)
         self.combo_tipo.pack(side="left", padx=(0, 12))
-        self.combo_tipo.bind("<<ComboboxSelected>>", self._on_filtro)
+        self.combo_tipo.bind("<<ComboboxSelected>>", self._on_filtro_inmediato)
 
         ttk.Label(fila2, text="Nota:", style="App.TLabel").pack(side="left", padx=(0, 4))
         self.entry_nota_min = ttk.Entry(fila2, style="App.TEntry", width=6)
         self.entry_nota_min.pack(side="left", padx=(0, 2))
-        self.entry_nota_min.bind("<KeyRelease>", self._on_filtro)
+        self.entry_nota_min.bind("<KeyRelease>", self._on_filtro_debounce)
         ttk.Label(fila2, text="a", style="App.TLabel").pack(side="left", padx=2)
         self.entry_nota_max = ttk.Entry(fila2, style="App.TEntry", width=6)
         self.entry_nota_max.pack(side="left", padx=(0, 12))
-        self.entry_nota_max.bind("<KeyRelease>", self._on_filtro)
+        self.entry_nota_max.bind("<KeyRelease>", self._on_filtro_debounce)
 
         ttk.Label(fila2, text="Fecha:", style="App.TLabel").pack(side="left", padx=(0, 4))
-        self.selector_desde = SelectorFecha(fila2, maximo_hoy=True)
+        self.selector_desde = SelectorFecha(fila2, maximo_hoy=True, permitir_vacio=True)
         self.selector_desde.pack(side="left", padx=(0, 4))
-        self.selector_desde.entry.bind("<KeyRelease>", self._on_filtro)
+        self.selector_desde.entry.bind("<KeyRelease>", self._on_filtro_debounce)
         ttk.Label(fila2, text="a", style="App.TLabel").pack(side="left", padx=2)
-        self.selector_hasta = SelectorFecha(fila2, maximo_hoy=True)
+        self.selector_hasta = SelectorFecha(fila2, maximo_hoy=True, permitir_vacio=True)
         self.selector_hasta.pack(side="left", padx=(0, 12))
-        self.selector_hasta.entry.bind("<KeyRelease>", self._on_filtro)
+        self.selector_hasta.entry.bind("<KeyRelease>", self._on_filtro_debounce)
 
         # Fila 3: Botones
         fila3 = ttk.Frame(filtros_frame, style="Panel.TFrame")
@@ -150,8 +154,18 @@ class PanelNotas(ttk.Frame):
         self.combo_materia.current(0)
         self._materias_map = {m[1]: m[0] for m in materias}
 
-    def _on_filtro(self, event=None):
+    def _on_filtro_inmediato(self, event=None):
+        """Combo, fecha (popup) → consulta inmediata."""
         self._cargar_tabla()
+
+    def _on_filtro_debounce(self, event=None):
+        """Entry (texto, nota min/max, fecha entry) → debounce 300ms."""
+        if self._after_id:
+            try:
+                self.after_cancel(self._after_id)
+            except Exception:
+                pass
+        self._after_id = self.after(self.DEBOUNCE_MS, self._cargar_tabla)
 
     def _limpiar_filtros(self):
         self.entry_texto.delete(0, tk.END)
@@ -206,6 +220,16 @@ class PanelNotas(ttk.Frame):
         return filtros
 
     def _cargar_tabla(self) -> None:
+        # Validar rango de fechas
+        f_desde = self.selector_desde.obtener()
+        f_hasta = self.selector_hasta.obtener()
+        if f_desde and f_hasta and f_desde > f_hasta:
+            if self.on_actualizar_estado:
+                self.on_actualizar_estado("Fecha 'desde' no puede ser posterior a 'hasta'")
+            self.tabla.cargar_datos([])
+            self.lbl_resultados.configure(text="0 resultado(s) (rango inválido)")
+            return
+
         filtros = self._get_filtros()
         resultados = buscar_notas(self.datos, filtros)
 
@@ -275,6 +299,15 @@ class PanelNotas(ttk.Frame):
         self._actualizar_combos()
         self._cargar_tabla()
 
+    def destroy(self) -> None:
+        """Cancela after pendiente al destruir el panel."""
+        if self._after_id:
+            try:
+                self.after_cancel(self._after_id)
+            except Exception:
+                pass
+        super().destroy()
+
 
 class FormularioNota(tk.Toplevel):
     """Modal para crear/editar nota."""
@@ -301,7 +334,7 @@ class FormularioNota(tk.Toplevel):
                 self.combo_alumno.current(0)
             if self.datos["materias"]:
                 self.combo_materia.current(0)
-            self.selector_fecha.establecer("")
+            # El selector de fecha del formulario NO usa permitir_vacio: arranca con hoy
 
         self.combo_alumno.focus_set()
 
@@ -343,7 +376,7 @@ class FormularioNota(tk.Toplevel):
         self.combo_tipo.current(0)
         self.combo_tipo.grid(row=3, column=1, sticky="w", pady=6)
 
-        # Fecha
+        # Fecha (SIN permitir_vacio: arranca con hoy)
         ttk.Label(main, text="Fecha *", style="App.TLabel").grid(row=4, column=0, sticky="w", pady=6)
         self.selector_fecha = SelectorFecha(main, maximo_hoy=True)
         self.selector_fecha.grid(row=4, column=1, sticky="w", pady=6)
