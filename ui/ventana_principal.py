@@ -12,6 +12,7 @@ from ui.materias import PanelMaterias
 from ui.notas import PanelNotas
 from ui.historia import PanelHistoria
 from ui.dialogos import info
+from ui.errores import wrap_callback, instalar_hook_global
 from academico.almacenamiento import cargar, guardar
 
 
@@ -38,7 +39,6 @@ class VentanaPrincipal(tk.Tk):
             self.after(100, lambda: info(self, "Recuperación de datos", res["aviso"]))
 
         self._seccion_actual = "inicio"
-        self._paneles = {}
         self._construir_ui()
 
     def _construir_ui(self) -> None:
@@ -81,7 +81,7 @@ class VentanaPrincipal(tk.Tk):
                 self.menu_lateral,
                 text=f"  {icono}  {texto}",
                 style="Link.TButton",
-                command=lambda k=key: self.cambiar_seccion(k)
+                command=wrap_callback(self, f"al cambiar a {texto}")(lambda k=key: self.cambiar_seccion(k))
             )
             btn.pack(fill="x", padx=12, pady=2)
             self._botones_menu[key] = btn
@@ -120,6 +120,9 @@ class VentanaPrincipal(tk.Tk):
         # Inicializar sección
         self.cambiar_seccion("inicio")
 
+        # Hook global para errores no capturados
+        instalar_hook_global(self)
+
     def cambiar_seccion(self, clave: str) -> None:
         """Cambia a la sección indicada."""
         if clave not in [s[0] for s in self.SECCIONES]:
@@ -145,11 +148,8 @@ class VentanaPrincipal(tk.Tk):
         for w in self.contenedor.winfo_children():
             w.destroy()
 
-        # Obtener o crear panel
-        if clave not in self._paneles:
-            self._paneles[clave] = self._crear_panel(clave)
-
-        panel = self._paneles[clave]
+        # Crear panel nuevo cada vez (evita bugs de widgets destruidos)
+        panel = self._crear_panel(clave)
         panel.grid(row=0, column=0, sticky="nsew")
         self.contenedor.grid_columnconfigure(0, weight=1)
         self.contenedor.grid_rowconfigure(0, weight=1)
@@ -177,13 +177,8 @@ class VentanaPrincipal(tk.Tk):
             return PanelHistoria(self.contenedor, self.datos, on_actualizar_estado=self.establecer_estado)
 
     def actualizar_datos(self, nuevos_datos: dict):
-        """Actualiza los datos en todos los paneles."""
+        """Actualiza la referencia de datos; paneles se actualizan al navegar."""
         self.datos = nuevos_datos
-        for panel in self._paneles.values():
-            if hasattr(panel, "actualizar_datos"):
-                panel.actualizar_datos(nuevos_datos)
-            elif hasattr(panel, "actualizar"):
-                panel.actualizar(nuevos_datos)
 
     def establecer_estado(self, mensaje: str) -> None:
         """Actualiza el mensaje en la barra de estado."""
