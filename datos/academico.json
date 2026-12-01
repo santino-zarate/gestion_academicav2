@@ -1,0 +1,576 @@
+{
+  "version": 1,
+  "ultimo_id": {
+    "alumnos": 10,
+    "materias": 6,
+    "notas": 55
+  },
+  "alumnos": [
+    {
+      "id": 1,
+      "dni": "40123456",
+      "nombre": "Juan",
+      "apellido": "Pérez",
+      "email": "juan.perez@alumnos.edu.ar",
+      "anio_ingreso": 2022
+    },
+    {
+      "id": 2,
+      "dni": "30987654",
+      "nombre": "María",
+      "apellido": "Gómez",
+      "email": "maria.gomez@alumnos.edu.ar",
+      "anio_ingreso": 2023
+    },
+    {
+      "id": 3,
+      "dni": "35555555",
+      "nombre": "Carlos",
+      "apellido": "López",
+      "email": "carlos.lopez@alumnos.edu.ar",
+      "anio_ingreso": 2022
+    },
+    {
+      "id": 4,
+      "dni": "41222333",
+      "nombre": "Lucía",
+      "apellido": "Fernández",
+      "email": "lucia.fernandez@alumnos.edu.ar",
+      "anio_ingreso": 2023
+    },
+    {
+      "id": 5,
+      "dni": "39888777",
+      "nombre": "Pedro",
+      "apellido": "Martínez",
+      "email": "pedro.martinez@alumnos.edu.ar",
+      "anio_ingreso": 2021
+    },
+    {
+      "id": 6,
+      "dni": "42333444",
+      "nombre": "Sofía",
+      "apellido": "Rodríguez",
+      "email": "sofia.rodriguez@alumnos.edu.ar",
+      "anio_ingreso": 2024
+    },
+    {
+      "id": 7,
+      "dni": "38777666",
+      "nombre": "Diego",
+      "apellido": "Sánchez",
+      "email": "diego.sanchez@alumnos.edu.ar",
+      "anio_ingreso": 2021
+    },
+    {
+      "id": 8,
+      "dni": "43444555",
+      "nombre": "Valentina",
+      "apellido": "Romero",
+      "email": "valentina.romero@alumnos.edu.ar",
+      "anio_ingreso": 2024
+    },
+    {
+      "id": 9,
+      "dni": "37666555",
+      "nombre": "Andrés",
+      "apellido": "Torres",
+      "email": "andres.torres@alumnos.edu.ar",
+      "anio_ingreso": 2020
+    },
+    {
+      "id": 10,
+      "dni": "44555666",
+      "nombre": "Camila",
+      "apellido": "Vargas",
+      "email": "camila.vargas@alumnos.edu.ar",
+      "anio_ingreso": 2024
+    }
+  ],
+  "materias": [
+    {
+      "id": 1,
+      "codigo": "MAT101",
+      "nombre": "Matemática",
+      "anio_carrera": 1,
+      "cuatrimestre": 1
+    },
+    {
+      "id": 2,
+      "codigo": "FIS101",
+      "nombre": "Física",
+      "anio_carrera": 1,
+      "cuatrimestre": 2
+    },
+    {
+      "id": 3,
+      "codigo": "QUI101",
+      "nombre": "Química",
+      "anio_carrera": 1,
+      "cuatrimestre": 2
+    },
+    {
+      "id": 4,
+      "codigo": "ALG201",
+      "nombre": "Álgebra",
+      "anio_carrera": 2,
+      "cuatrimestre": 1
+    },
+    {
+      "id": 5,
+      "codigo": "ANA201",
+      "nombre": "Análisis Matemático",
+      "anio_carrera": 2,
+      "cuatrimestre": 1
+    },
+    {
+      "id": 6,
+      "codigo": "PROG101",
+      "nombre": "Programación I",
+      "anio_carrera": 1,
+      "cuatrimestre": "anual"
+    }
+  ],
+  "notas": [
+    {
+      "id": 1,
+      "id_alumno": 1,
+      "id_materia": 1,
+      "valor": 7.5,
+      "tipo": "Parcial",
+      "fecha": "2024-04-15"
+    },
+    {
+      "id": 2,
+      "id_alumno": 1,
+      "id_materia": 1,
+      "valor": 8.0,
+      "tipo": "Recuperatorio",
+      "fecha": "2024-05-10"
+    },
+    {
+      "id": 3,
+      "id_alumno": 1,
+      "id_materia": 1,
+      "valor": 7.0,
+      "tipo": "Final",
+      "fecha": "2024-06-20"
+    },
+    {
+      "id": 4,
+      "id_alumno": 1,
+      "id_materia": 2,
+      "valor": 6.0,
+      "tipo": "Parcial",
+      "fecha": "2024-08-15"
+    },
+    {
+      "id": 5,
+      "id_alumno": 1,
+      "id_materia": 2,
+      "valor": 7.0,
+      "tipo": "Final",
+      "fecha": "2024-11-20"
+    },
+    {
+      "id": 6,
+      "id_alumno": 2,
+      "id_materia": 1,
+      "valor": 9.0,
+      "tipo": "Parcial",
+      "fecha": "2024-04-15"
+    },
+    {
+      "id": 7,
+      "id_alumno": 2,
+      "id_materia": 1,
+      "valor": 8.0,
+      "tipo": "Final",
+      "fecha": "2024-06-20"
+    },
+    {
+      "id": 8,
+      "id_alumno": 2,
+      "id_materia": 3,
+      "valor": 7.5,
+      "tipo": "Parcial",
+      "fecha": "2024-08-10"
+    },
+    {
+      "id": 9,
+      "id_alumno": 2,
+      "id_materia": 3,
+      "valor": 8.0,
+      "tipo": "Final",
+      "fecha": "2024-11-15"
+    },
+    {
+      "id": 10,
+      "id_alumno": 3,
+      "id_materia": 1,
+      "valor": 5.0,
+      "tipo": "Parcial",
+      "fecha": "2023-05-10"
+    },
+    {
+      "id": 11,
+      "id_alumno": 3,
+      "id_materia": 1,
+      "valor": 6.0,
+      "tipo": "Recuperatorio",
+      "fecha": "2023-06-15"
+    },
+    {
+      "id": 12,
+      "id_alumno": 3,
+      "id_materia": 1,
+      "valor": 6.0,
+      "tipo": "Final",
+      "fecha": "2023-07-20"
+    },
+    {
+      "id": 13,
+      "id_alumno": 3,
+      "id_materia": 2,
+      "valor": 4.0,
+      "tipo": "Parcial",
+      "fecha": "2023-09-10"
+    },
+    {
+      "id": 14,
+      "id_alumno": 3,
+      "id_materia": 2,
+      "valor": 5.0,
+      "tipo": "Final",
+      "fecha": "2023-11-25"
+    },
+    {
+      "id": 15,
+      "id_alumno": 3,
+      "id_materia": 4,
+      "valor": 7.0,
+      "tipo": "Parcial",
+      "fecha": "2024-04-20"
+    },
+    {
+      "id": 16,
+      "id_alumno": 3,
+      "id_materia": 4,
+      "valor": 8.0,
+      "tipo": "Final",
+      "fecha": "2024-07-10"
+    },
+    {
+      "id": 17,
+      "id_alumno": 4,
+      "id_materia": 1,
+      "valor": 8.5,
+      "tipo": "Parcial",
+      "fecha": "2024-04-15"
+    },
+    {
+      "id": 18,
+      "id_alumno": 4,
+      "id_materia": 1,
+      "valor": 9.0,
+      "tipo": "Final",
+      "fecha": "2024-06-20"
+    },
+    {
+      "id": 19,
+      "id_alumno": 4,
+      "id_materia": 2,
+      "valor": 7.0,
+      "tipo": "Parcial",
+      "fecha": "2024-08-15"
+    },
+    {
+      "id": 20,
+      "id_alumno": 4,
+      "id_materia": 2,
+      "valor": 8.0,
+      "tipo": "Final",
+      "fecha": "2024-11-20"
+    },
+    {
+      "id": 21,
+      "id_alumno": 4,
+      "id_materia": 6,
+      "valor": 9.0,
+      "tipo": "Parcial",
+      "fecha": "2024-06-10"
+    },
+    {
+      "id": 22,
+      "id_alumno": 4,
+      "id_materia": 6,
+      "valor": 8.0,
+      "tipo": "Trabajo práctico",
+      "fecha": "2024-09-15"
+    },
+    {
+      "id": 23,
+      "id_alumno": 4,
+      "id_materia": 6,
+      "valor": 9.0,
+      "tipo": "Final",
+      "fecha": "2024-12-05"
+    },
+    {
+      "id": 24,
+      "id_alumno": 5,
+      "id_materia": 1,
+      "valor": 6.0,
+      "tipo": "Parcial",
+      "fecha": "2022-05-10"
+    },
+    {
+      "id": 25,
+      "id_alumno": 5,
+      "id_materia": 1,
+      "valor": 7.0,
+      "tipo": "Final",
+      "fecha": "2022-07-15"
+    },
+    {
+      "id": 26,
+      "id_alumno": 5,
+      "id_materia": 2,
+      "valor": 5.0,
+      "tipo": "Parcial",
+      "fecha": "2022-09-10"
+    },
+    {
+      "id": 27,
+      "id_alumno": 5,
+      "id_materia": 2,
+      "valor": 6.0,
+      "tipo": "Final",
+      "fecha": "2022-11-20"
+    },
+    {
+      "id": 28,
+      "id_alumno": 5,
+      "id_materia": 4,
+      "valor": 7.0,
+      "tipo": "Parcial",
+      "fecha": "2023-04-15"
+    },
+    {
+      "id": 29,
+      "id_alumno": 5,
+      "id_materia": 4,
+      "valor": 8.0,
+      "tipo": "Final",
+      "fecha": "2023-07-10"
+    },
+    {
+      "id": 30,
+      "id_alumno": 6,
+      "id_materia": 1,
+      "valor": 8.0,
+      "tipo": "Parcial",
+      "fecha": "2024-04-15"
+    },
+    {
+      "id": 31,
+      "id_alumno": 6,
+      "id_materia": 1,
+      "valor": 7.0,
+      "tipo": "Final",
+      "fecha": "2024-06-20"
+    },
+    {
+      "id": 32,
+      "id_alumno": 6,
+      "id_materia": 3,
+      "valor": 9.0,
+      "tipo": "Parcial",
+      "fecha": "2024-08-10"
+    },
+    {
+      "id": 33,
+      "id_alumno": 6,
+      "id_materia": 3,
+      "valor": 8.0,
+      "tipo": "Final",
+      "fecha": "2024-11-15"
+    },
+    {
+      "id": 34,
+      "id_alumno": 7,
+      "id_materia": 1,
+      "valor": 4.0,
+      "tipo": "Parcial",
+      "fecha": "2022-05-10"
+    },
+    {
+      "id": 35,
+      "id_alumno": 7,
+      "id_materia": 1,
+      "valor": 5.0,
+      "tipo": "Recuperatorio",
+      "fecha": "2022-06-10"
+    },
+    {
+      "id": 36,
+      "id_alumno": 7,
+      "id_materia": 1,
+      "valor": 6.0,
+      "tipo": "Final",
+      "fecha": "2022-07-20"
+    },
+    {
+      "id": 37,
+      "id_alumno": 7,
+      "id_materia": 2,
+      "valor": 4.0,
+      "tipo": "Parcial",
+      "fecha": "2022-09-10"
+    },
+    {
+      "id": 38,
+      "id_alumno": 7,
+      "id_materia": 2,
+      "valor": 5.0,
+      "tipo": "Final",
+      "fecha": "2022-11-25"
+    },
+    {
+      "id": 39,
+      "id_alumno": 8,
+      "id_materia": 1,
+      "valor": 9.5,
+      "tipo": "Parcial",
+      "fecha": "2024-04-15"
+    },
+    {
+      "id": 40,
+      "id_alumno": 8,
+      "id_materia": 1,
+      "valor": 10.0,
+      "tipo": "Final",
+      "fecha": "2024-06-20"
+    },
+    {
+      "id": 41,
+      "id_alumno": 8,
+      "id_materia": 5,
+      "valor": 8.0,
+      "tipo": "Parcial",
+      "fecha": "2024-04-20"
+    },
+    {
+      "id": 42,
+      "id_alumno": 8,
+      "id_materia": 5,
+      "valor": 9.0,
+      "tipo": "Final",
+      "fecha": "2024-07-10"
+    },
+    {
+      "id": 43,
+      "id_alumno": 9,
+      "id_materia": 1,
+      "valor": 6.0,
+      "tipo": "Parcial",
+      "fecha": "2021-05-10"
+    },
+    {
+      "id": 44,
+      "id_alumno": 9,
+      "id_materia": 1,
+      "valor": 7.0,
+      "tipo": "Final",
+      "fecha": "2021-07-15"
+    },
+    {
+      "id": 45,
+      "id_alumno": 9,
+      "id_materia": 2,
+      "valor": 6.0,
+      "tipo": "Parcial",
+      "fecha": "2021-09-10"
+    },
+    {
+      "id": 46,
+      "id_alumno": 9,
+      "id_materia": 2,
+      "valor": 7.0,
+      "tipo": "Final",
+      "fecha": "2021-11-20"
+    },
+    {
+      "id": 47,
+      "id_alumno": 9,
+      "id_materia": 4,
+      "valor": 7.0,
+      "tipo": "Parcial",
+      "fecha": "2022-04-15"
+    },
+    {
+      "id": 48,
+      "id_alumno": 9,
+      "id_materia": 4,
+      "valor": 8.0,
+      "tipo": "Final",
+      "fecha": "2022-07-10"
+    },
+    {
+      "id": 49,
+      "id_alumno": 9,
+      "id_materia": 5,
+      "valor": 7.0,
+      "tipo": "Parcial",
+      "fecha": "2023-04-20"
+    },
+    {
+      "id": 50,
+      "id_alumno": 9,
+      "id_materia": 5,
+      "valor": 8.0,
+      "tipo": "Final",
+      "fecha": "2023-07-10"
+    },
+    {
+      "id": 51,
+      "id_alumno": 10,
+      "id_materia": 1,
+      "valor": 8.0,
+      "tipo": "Parcial",
+      "fecha": "2024-04-15"
+    },
+    {
+      "id": 52,
+      "id_alumno": 10,
+      "id_materia": 1,
+      "valor": 7.0,
+      "tipo": "Final",
+      "fecha": "2024-06-20"
+    },
+    {
+      "id": 53,
+      "id_alumno": 10,
+      "id_materia": 6,
+      "valor": 9.0,
+      "tipo": "Parcial",
+      "fecha": "2024-06-10"
+    },
+    {
+      "id": 54,
+      "id_alumno": 10,
+      "id_materia": 6,
+      "valor": 8.0,
+      "tipo": "Trabajo práctico",
+      "fecha": "2024-09-15"
+    },
+    {
+      "id": 55,
+      "id_alumno": 10,
+      "id_materia": 6,
+      "valor": 9.0,
+      "tipo": "Final",
+      "fecha": "2024-12-05"
+    }
+  ]
+}
