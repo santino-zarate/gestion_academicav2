@@ -2,3 +2,6 @@ datos/*.json
 __pycache__/
 .venv/
 *.pyc
+tests/
+demo_datos.py
+errores.log
